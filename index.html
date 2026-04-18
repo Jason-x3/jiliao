@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>离了么 · 同同老师离职倒计时</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+        --neon-pink: #ff2a6d;
+        --neon-cyan: #05d9e8;
+        --neon-purple: #d300c5;
+        --neon-yellow: #f9f871;
+        --bg-dark: #0d0221;
+        --bg-darker: #050014;
+    }
+
+    html, body { overflow-x: hidden; }
+
+    body {
+        font-family: 'Orbitron', 'SF Mono', 'Courier New', monospace;
+        background: var(--bg-darker);
+        color: #fff;
+        min-height: 100vh;
+        position: relative;
+    }
+
+    .grid-bg {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background-image:
+            linear-gradient(rgba(5, 217, 232, 0.08) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(5, 217, 232, 0.08) 1px, transparent 1px);
+        background-size: 50px 50px;
+        z-index: 0;
+        animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+        0% { background-position: 0 0; }
+        100% { background-position: 50px 50px; }
+    }
+
+    .glow-bg {
+        position: fixed;
+        top: 50%; left: 50%;
+        width: 800px; height: 800px;
+        background: radial-gradient(circle, rgba(211, 0, 197, 0.3) 0%, transparent 70%);
+        transform: translate(-50%, -50%);
+        z-index: 0;
+        animation: pulse 4s ease-in-out infinite;
+        pointer-events: none;
+    }
+
+    @keyframes pulse {
+        0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+        50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.2); }
+    }
+
+    .nav {
+        position: fixed;
+        top: 0; width: 100%;
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 100;
+        background: rgba(13, 2, 33, 0.5);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(5, 217, 232, 0.2);
+    }
+
+    .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: var(--neon-cyan);
+        text-shadow: 0 0 10px var(--neon-cyan);
+        letter-spacing: 3px;
+    }
+
+    .logo span {
+        color: var(--neon-pink);
+        text-shadow: 0 0 10px var(--neon-pink);
+    }
+
+    .nav-status {
+        font-size: 12px;
+        color: var(--neon-yellow);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .status-dot {
+        width: 8px; height: 8px;
+        background: #0f0;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #0f0;
+        animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.3; }
+    }
+
+    .container {
+        position: relative;
+        z-index: 1;
+        padding: 120px 40px 60px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .hero {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+        color: var(--neon-cyan);
+        letter-spacing: 6px;
+        margin-bottom: 20px;
+        opacity: 0.8;
+    }
+
+    .title {
+        font-size: clamp(40px, 7vw, 96px);
+        font-weight: 900;
+        letter-spacing: 4px;
+        margin-bottom: 20px;
+        background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple), var(--neon-cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: glitch 3s infinite;
+    }
+
+    @keyframes glitch {
+        0%, 90%, 100% { opacity: 1; }
+        92% { opacity: 0.8; transform: translate(1px, 0); }
+        94% { opacity: 1; transform: translate(-1px, 0); }
+    }
+
+    .tagline {
+        font-size: 16px;
+        color: #aaa;
+        letter-spacing: 2px;
+    }
+
+    .tagline .highlight {
+        color: var(--neon-yellow);
+        text-shadow: 0 0 10px var(--neon-yellow);
+    }
+
+    .countdown-section {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 80px;
+    }
+
+    .countdown-box {
+        background: rgba(13, 2, 33, 0.6);
+        border: 2px solid var(--neon-cyan);
+        border-radius: 20px;
+        padding: 50px 60px;
+        box-shadow:
+            0 0 30px rgba(5, 217, 232, 0.4),
+            inset 0 0 30px rgba(211, 0, 197, 0.1);
+        position: relative;
+        backdrop-filter: blur(10px);
+    }
+
+    .countdown-box::before {
+        content: '// COUNTDOWN_v2.06 //';
+        position: absolute;
+        top: -12px; left: 30px;
+        background: var(--bg-darker);
+        padding: 0 15px;
+        font-size: 12px;
+        color: var(--neon-cyan);
+        letter-spacing: 2px;
+    }
+
+    .target-date {
+        text-align: center;
+        font-size: 13px;
+        color: var(--neon-pink);
+        letter-spacing: 4px;
+        margin-bottom: 25px;
+    }
+
+    .countdown {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .time-unit {
+        text-align: center;
+        min-width: 110px;
+    }
+
+    .time-number {
+        font-size: 72px;
+        font-weight: 900;
+        line-height: 1;
+        background: linear-gradient(180deg, #fff 0%, var(--neon-cyan) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        filter: drop-shadow(0 0 15px rgba(255, 42, 109, 0.5));
+    }
+
+    .time-label {
+        font-size: 12px;
+        color: var(--neon-pink);
+        letter-spacing: 3px;
+        margin-top: 12px;
+        text-transform: uppercase;
+    }
+
+    .time-separator {
+        font-size: 60px;
+        color: var(--neon-purple);
+        align-self: center;
+        animation: blink 1s infinite;
+        margin-top: -20px;
+    }
+
+    .telegrams {
+        margin-bottom: 80px;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 28px;
+        margin-bottom: 40px;
+        color: var(--neon-yellow);
+        text-shadow: 0 0 15px var(--neon-yellow);
+        letter-spacing: 4px;
+    }
+
+    .section-title::before,
+    .section-title::after {
+        content: '◆';
+        color: var(--neon-pink);
+        margin: 0 20px;
+        text-shadow: 0 0 10px var(--neon-pink);
+    }
+
+    .marquee-container {
+        overflow: hidden;
+        padding: 20px 0;
+        position: relative;
+        mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+        -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+    }
+
+    .marquee {
+        display: flex;
+        gap: 30px;
+        animation: scroll 40s linear infinite;
+        width: max-content;
+    }
+
+    .marquee.reverse {
+        animation-direction: reverse;
+        animation-duration: 45s;
+    }
+
+    @keyframes scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+
+    .telegram-card {
+        min-width: 380px;
+        background: linear-gradient(135deg, rgba(255, 42, 109, 0.1), rgba(5, 217, 232, 0.1));
+        border: 1px solid rgba(5, 217, 232, 0.3);
+        border-radius: 16px;
+        padding: 25px;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .telegram-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%;
+        width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        transition: left 0.5s;
+    }
+
+    .telegram-card:hover::before { left: 100%; }
+
+    .telegram-card:hover {
+        border-color: var(--neon-pink);
+        box-shadow: 0 0 30px rgba(255, 42, 109, 0.4);
+        transform: translateY(-5px);
+    }
+
+    .telegram-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .avatar {
+        width: 50px; height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        font-weight: bold;
+        color: #fff;
+        border: 2px solid;
+    }
+
+    .avatar-1 { background: linear-gradient(135deg, #ff2a6d, #d300c5); border-color: var(--neon-pink); box-shadow: 0 0 15px var(--neon-pink); }
+    .avatar-2 { background: linear-gradient(135deg, #05d9e8, #d300c5); border-color: var(--neon-cyan); box-shadow: 0 0 15px var(--neon-cyan); }
+    .avatar-3 { background: linear-gradient(135deg, #f9f871, #ff2a6d); border-color: var(--neon-yellow); box-shadow: 0 0 15px var(--neon-yellow); }
+    .avatar-4 { background: linear-gradient(135deg, #d300c5, #05d9e8); border-color: var(--neon-purple); box-shadow: 0 0 15px var(--neon-purple); }
+
+    .sender-info .name {
+        font-size: 16px;
+        font-weight: bold;
+        color: #fff;
+    }
+
+    .sender-info .title-text {
+        font-size: 11px;
+        color: var(--neon-cyan);
+        letter-spacing: 1px;
+    }
+
+    .telegram-content {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #ddd;
+        letter-spacing: 1px;
+    }
+
+    .telegram-tag {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 4px 10px;
+        font-size: 10px;
+        background: rgba(249, 248, 113, 0.1);
+        border: 1px solid var(--neon-yellow);
+        border-radius: 4px;
+        color: var(--neon-yellow);
+        letter-spacing: 2px;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 25px;
+        margin-bottom: 80px;
+    }
+
+    .stat-card {
+        background: rgba(13, 2, 33, 0.6);
+        border: 1px solid rgba(211, 0, 197, 0.4);
+        border-radius: 16px;
+        padding: 30px;
+        text-align: center;
+        transition: all 0.3s;
+    }
+
+    .stat-card:hover {
+        border-color: var(--neon-pink);
+        transform: translateY(-8px);
+        box-shadow: 0 10px 40px rgba(255, 42, 109, 0.3);
+    }
+
+    .stat-icon {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .stat-value {
+        font-size: 42px;
+        font-weight: 900;
+        background: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .stat-label {
+        font-size: 12px;
+        color: #999;
+        letter-spacing: 3px;
+        margin-top: 8px;
+        text-transform: uppercase;
+    }
+
+    .quote-section {
+        text-align: center;
+        padding: 60px 20px;
+        border-top: 1px solid rgba(5, 217, 232, 0.2);
+        border-bottom: 1px solid rgba(5, 217, 232, 0.2);
+        margin-bottom: 60px;
+    }
+
+    .quote-text {
+        font-size: clamp(20px, 3vw, 32px);
+        line-height: 1.6;
+        color: #fff;
+        font-weight: 300;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .quote-text .accent {
+        color: var(--neon-pink);
+        font-weight: 700;
+        text-shadow: 0 0 15px var(--neon-pink);
+    }
+
+    .quote-author {
+        margin-top: 20px;
+        font-size: 14px;
+        color: var(--neon-cyan);
+        letter-spacing: 4px;
+    }
+
+    .cta-section {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .cta-btn {
+        display: inline-block;
+        padding: 18px 50px;
+        background: transparent;
+        border: 2px solid var(--neon-pink);
+        color: var(--neon-pink);
+        font-size: 16px;
+        letter-spacing: 4px;
+        cursor: pointer;
+        text-transform: uppercase;
+        transition: all 0.3s;
+        font-family: inherit;
+        text-shadow: 0 0 10px var(--neon-pink);
+    }
+
+    .cta-btn:hover {
+        background: var(--neon-pink);
+        color: #fff;
+        box-shadow: 0 0 40px var(--neon-pink);
+    }
+
+    .footer {
+        text-align: center;
+        padding: 40px 20px;
+        color: #555;
+        font-size: 12px;
+        letter-spacing: 2px;
+        border-top: 1px solid rgba(5, 217, 232, 0.1);
+    }
+
+    .footer .heart {
+        color: var(--neon-pink);
+        animation: pulse 1s infinite;
+    }
+
+    .scanline {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 2px;
+        background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+        z-index: 9999;
+        pointer-events: none;
+        animation: scanMove 8s linear infinite;
+        opacity: 0.6;
+    }
+
+    @keyframes scanMove {
+        0% { top: 0; }
+        100% { top: 100%; }
+    }
+
+    .particle {
+        position: fixed;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .confetti {
+        position: fixed;
+        width: 10px; height: 10px;
+        pointer-events: none;
+        z-index: 10000;
+    }
+
+    @media (max-width: 768px) {
+        .container { padding: 100px 20px 40px; }
+        .countdown-box { padding: 30px 20px; }
+        .time-unit { min-width: 70px; }
+        .time-number { font-size: 48px; }
+        .time-separator { font-size: 40px; }
+        .telegram-card { min-width: 280px; }
+        .nav { padding: 15px 20px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="glow-bg"></div>
+<div class="scanline"></div>
+
+<nav class="nav">
+    <div class="logo">离了<span>么</span>.EXE</div>
+    <div class="nav-status">
+        <span class="status-dot"></span>
+        SYSTEM ONLINE · 2026
+    </div>
+</nav>
+
+<div class="container">
+
+    <section class="hero">
+        <div class="subtitle">// WELCOME TO THE FREEDOM ZONE //</div>
+        <h1 class="title">同同老师离职倒计时</h1>
+        <p class="tagline">告别 996，奔赴<span class="highlight">山海与热爱</span>的狂欢</p>
+    </section>
+
+    <section class="countdown-section">
+        <div class="countdown-box">
+            <div class="target-date">TARGET · 2026.04.21 · 00:00:00</div>
+            <div class="countdown">
+                <div class="time-unit">
+                    <div class="time-number" id="days">00</div>
+                    <div class="time-label">DAYS</div>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-unit">
+                    <div class="time-number" id="hours">00</div>
+                    <div class="time-label">HOURS</div>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-unit">
+                    <div class="time-number" id="minutes">00</div>
+                    <div class="time-label">MINUTES</div>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-unit">
+                    <div class="time-number" id="seconds">00</div>
+                    <div class="time-label">SECONDS</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="telegrams">
+        <h2 class="section-title">来自四方的贺电</h2>
+
+        <div class="marquee-container">
+            <div class="marquee" id="marquee1"></div>
+        </div>
+
+        <div style="height: 20px"></div>
+
+        <div class="marquee-container">
+            <div class="marquee reverse" id="marquee2"></div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-icon">💼</div>
+            <div class="stat-value" id="workDays">1825</div>
+            <div class="stat-label">搬砖天数</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">☕</div>
+            <div class="stat-value" id="coffee">3650</div>
+            <div class="stat-label">续命咖啡</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📧</div>
+            <div class="stat-value" id="emails">28104</div>
+            <div class="stat-label">已读邮件</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🌅</div>
+            <div class="stat-value">∞</div>
+            <div class="stat-label">未来可期</div>
+        </div>
+    </section>
+
+    <section class="quote-section">
+        <p class="quote-text">
+            "愿你出走半生，归来仍是<span class="accent">少年</span>。<br>
+            愿你此后路途，星辰为伴，<span class="accent">再无加班</span>。"
+        </p>
+        <p class="quote-author">— 全体同事 敬上 —</p>
+    </section>
+
+    <section class="cta-section">
+        <button class="cta-btn" onclick="celebrate()">🎉 点击撒花庆祝 🎉</button>
+    </section>
+
+</div>
+
+<footer class="footer">
+    © 2026 离了么.EXE · Made with <span class="heart">♥</span> for 同同老师 · 前程似锦 一路顺风
+</footer>
+
+<script>
+    const telegrams = [
+        {
+            avatar: '帅', avatarClass: 'avatar-1',
+            name: '小帅',
+            title: 'CHIEF HANDSOME OFFICER',
+            content: '同同老师！听闻您即将挣脱打工的枷锁，特发来贺电！愿您从此告别早八，睡到自然醒，此去无风雨，也无晴！',
+            tag: '#兄弟情深'
+        },
+        {
+            avatar: '美', avatarClass: 'avatar-2',
+            name: '小美',
+            title: 'BEAUTY DEPARTMENT',
+            content: '姐妹！终于要离职啦！恭喜你逃离苦海！记得以后带我一起吃喝玩乐，奶茶自由、旅行自由、不熬夜自由都属于你！🌸',
+            tag: '#闺蜜万岁'
+        },
+        {
+            avatar: '甜', avatarClass: 'avatar-3',
+            name: '小甜',
+            title: 'SWEET OPERATIONS',
+            content: '同同老师辛苦啦！这些年您带我的点点滴滴都铭记于心。甜甜祝您离职后每天都像吃了蜜糖一样甜~ 愿你被世界温柔以待！🍬',
+            tag: '#一路顺风'
+        },
+        {
+            avatar: '丽', avatarClass: 'avatar-4',
+            name: '小丽',
+            title: 'LUXURY DIVISION',
+            content: '老师！自由的风终于吹到你这里啦！前路漫漫亦灿灿，往事匆匆亦忽忽。愿你此后阔步上青云，凭栏观沧海！✨',
+            tag: '#前程似锦'
+        },
+        {
+            avatar: '帅', avatarClass: 'avatar-1',
+            name: '小帅',
+            title: 'CHIEF HANDSOME OFFICER',
+            content: '补充一条：工位我帮您收拾了，花我浇了，仙人掌我带回家了。您放心走，这里的一切有我！干就完了！',
+            tag: '#兄弟靠谱'
+        },
+        {
+            avatar: '美', avatarClass: 'avatar-2',
+            name: '小美',
+            title: 'BEAUTY DEPARTMENT',
+            content: '周末一定要来我家，给你准备了超大的蛋糕🎂，还有你最爱的小龙虾，离职不是结束，是新生活的开始！',
+            tag: '#约饭不停'
+        },
+        {
+            avatar: '甜', avatarClass: 'avatar-3',
+            name: '小甜',
+            title: 'SWEET OPERATIONS',
+            content: '群里的表情包我都保存好啦！您的"打工人格言"我要永久珍藏！下次见面记得还是那个精神抖擞的同同老师！',
+            tag: '#永远记得你'
+        },
+        {
+            avatar: '丽', avatarClass: 'avatar-4',
+            name: '小丽',
+            title: 'LUXURY DIVISION',
+            content: '听说你要去追寻热爱了？太酷啦！愿你的热爱能抵岁月漫长，也能敌人间惆怅。我们就是你最坚强的后盾！💪',
+            tag: '#梦想起航'
+        }
+    ];
+
+    function createTelegramCard(t) {
+        return `
+            <div class="telegram-card">
+                <div class="telegram-header">
+                    <div class="avatar ${t.avatarClass}">${t.avatar}</div>
+                    <div class="sender-info">
+                        <div class="name">${t.name} 发来贺电</div>
+                        <div class="title-text">${t.title}</div>
+                    </div>
+                </div>
+                <div class="telegram-content">${t.content}</div>
+                <div class="telegram-tag">${t.tag}</div>
+            </div>
+        `;
+    }
+
+    const marquee1Items = [telegrams[0], telegrams[1], telegrams[2], telegrams[3]];
+    const marquee2Items = [telegrams[4], telegrams[5], telegrams[6], telegrams[7]];
+
+    document.getElementById('marquee1').innerHTML =
+        [...marquee1Items, ...marquee1Items].map(createTelegramCard).join('');
+    document.getElementById('marquee2').innerHTML =
+        [...marquee2Items, ...marquee2Items].map(createTelegramCard).join('');
+
+    const targetDate = new Date('2026-04-21T00:00:00').getTime();
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const diff = targetDate - now;
+
+        if (diff < 0) {
+            document.getElementById('days').textContent = '00';
+            document.getElementById('hours').textContent = '00';
+            document.getElementById('minutes').textContent = '00';
+            document.getElementById('seconds').textContent = '00';
+            document.querySelector('.target-date').textContent = '🎊 自由之日已到！恭喜同同老师！🎊';
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('days').textContent = String(days).padStart(2, '0');
+        document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function animateValue(id, start, end, duration) {
+        const obj = document.getElementById(id);
+        if (!obj) return;
+        const range = end - start;
+        const startTime = performance.now();
+
+        function step(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const easeOut = 1 - Math.pow(1 - progress, 3);
+            obj.textContent = Math.floor(start + range * easeOut).toLocaleString();
+            if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    }
+
+    setTimeout(() => {
+        animateValue('workDays', 0, 1825, 2000);
+        animateValue('coffee', 0, 3650, 2200);
+        animateValue('emails', 0, 28104, 2500);
+    }, 500);
+
+    function createParticles() {
+        const colors = ['#ff2a6d', '#05d9e8', '#d300c5', '#f9f871'];
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 3 + 1;
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.background = colors[Math.floor(Math.random() * colors.length)];
+            p.style.boxShadow = `0 0 ${size * 3}px currentColor`;
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.top = Math.random() * 100 + 'vh';
+            p.style.opacity = Math.random() * 0.5 + 0.3;
+            document.body.appendChild(p);
+            animateParticle(p);
+        }
+    }
+
+    function animateParticle(p) {
+        const duration = Math.random() * 10000 + 8000;
+        const targetX = Math.random() * 100 + 'vw';
+        const targetY = Math.random() * 100 + 'vh';
+
+        p.animate([
+            { left: p.style.left, top: p.style.top },
+            { left: targetX, top: targetY }
+        ], {
+            duration: duration,
+            easing: 'linear'
+        }).onfinish = () => {
+            p.style.left = targetX;
+            p.style.top = targetY;
+            animateParticle(p);
+        };
+    }
+
+    createParticles();
+
+    function celebrate() {
+        const colors = ['#ff2a6d', '#05d9e8', '#d300c5', '#f9f871', '#ffffff'];
+        const emojis = ['🎉', '🎊', '✨', '🌟', '💫', '🎁', '🏆'];
+
+        for (let i = 0; i < 80; i++) {
+            setTimeout(() => {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                const isEmoji = Math.random() > 0.5;
+
+                if (isEmoji) {
+                    c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    c.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    c.style.width = 'auto';
+                    c.style.height = 'auto';
+                } else {
+                    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    c.style.boxShadow = `0 0 10px currentColor`;
+                    c.style.width = (Math.random() * 8 + 6) + 'px';
+                    c.style.height = (Math.random() * 8 + 6) + 'px';
+                }
+
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.top = '-20px';
+                document.body.appendChild(c);
+
+                const fallDuration = Math.random() * 3000 + 2000;
+                const drift = (Math.random() - 0.5) * 200;
+
+                c.animate([
+                    { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(${drift}px, 100vh) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: fallDuration,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                }).onfinish = () => c.remove();
+            }, i * 40);
+        }
+    }
+
+    document.addEventListener('mousemove', (e) => {
+        if (Math.random() > 0.9) {
+            const trail = document.createElement('div');
+            trail.className = 'particle';
+            trail.style.width = '4px';
+            trail.style.height = '4px';
+            trail.style.background = '#05d9e8';
+            trail.style.boxShadow = '0 0 10px #05d9e8';
+            trail.style.left = e.clientX + 'px';
+            trail.style.top = e.clientY + 'px';
+            trail.style.position = 'fixed';
+            document.body.appendChild(trail);
+
+            trail.animate([
+                { opacity: 1, transform: 'scale(1)' },
+                { opacity: 0, transform: 'scale(0)' }
+            ], { duration: 800, easing: 'ease-out' }).onfinish = () => trail.remove();
+        }
+    });
+</script>
+
+</body>
+</html>
